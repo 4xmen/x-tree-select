@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Case-insensitive tree search</title>
+<div><input id="tree"></div>
+<pre id="result">Running</pre>
+<script src="../node_modules/jquery/dist/jquery.min.js"></script>
+<script src="../src/x-tree-select.js"></script>
+<script>
+    $('#tree').treeSelect({
+        searchable: true,
+        datatree: [
+            {title: 'Parent', value: 10, child: [{title: 'New York', value: 'NYC'}]},
+            {title: 'Berlin', value: 42}
+        ]
+    });
+    $('.xtsel').triggerHandler('click');
+
+    function check(query, title, value) {
+        $('#xtsel-list .srch').val(query).trigger('keyup');
+        var matches = $('#xtsel-list .xli');
+        if (matches.length !== 1 || matches.text() !== title || matches.attr('data-value') !== value) {
+            throw new Error('Unexpected search results for ' + query);
+        }
+    }
+
+    check('nEW y', 'New York', 'NYC');
+    check('nyc', 'New York', 'NYC');
+    check('42', 'Berlin', '42');
+    document.getElementById('result').textContent = 'Passed';
+</script>

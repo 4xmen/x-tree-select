@@ -1,5 +1,5 @@
 /*
- *  x-tree-select - v2.1.4
+ *  x-tree-select - v2.1.5
  *  Tree select for jquery.
  *  
  *
@@ -125,7 +125,7 @@
                         $(document).on('keyup', "#xtsel-list .srch", function () {
                             // console.log();
                             var c = $(this).closest('.xtsel').data('trcounter');
-                            var q = $(this).val();
+                            var q = $(this).val().toLowerCase();
                             if (q.length == 0) {
                                 $.xts.showTree($.xtsStore[c].datatree);
                                 $("#xtsel-list .srch").focus();
@@ -465,7 +465,8 @@
             for (var ix in items) {
                 var clsx = ' class="xli" ';
                 var itm = items[ix];
-                if (itm[$.xtsStore[c].json.title].toString().indexOf(q) !== -1 || itm[$.xtsStore[c].json.value].toString().indexOf(q) !== -1) {
+                if (itm[$.xtsStore[c].json.title].toString().toLowerCase().indexOf(q) !== -1 ||
+                    itm[$.xtsStore[c].json.value].toString().toLowerCase().indexOf(q) !== -1) {
                     if (itm[$.xtsStore[c].json.child] != undefined && itm[$.xtsStore[c].json.child].length > 0) {
                         clsx = ' class="xli xtsel-childer" ';
                         content += '<li' + clsx + ' data-id="' + itm.idx + '"  data-value="' + itm[$.xtsStore[c].json.value] + '">' + select + itm[$.xtsStore[c].json.title] + '</li>';
